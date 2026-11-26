@@ -1,0 +1,27 @@
+[project]
+name = "campaign-metrics-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "psycopg[binary]>=3.3.9",
+    "pydantic-settings>=2.16.3",
+    "sqlalchemy>=2.1.9",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+[tool.ruff]
+line-length = 100          # largo máximo de línea
+target-version = "py312"   # ruff asume sintaxis de Python 3.12
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]   # E: estilo, F: pyflakes, I: orden de imports, B: bugbear, UP: sintaxis moderna
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]      # pytest busca los tests solo en esta carpeta
