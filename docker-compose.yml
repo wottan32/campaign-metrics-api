@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16                      # imagen oficial de PostgreSQL, versión 16
+    container_name: campaign_metrics_db     # nombre fijo del contenedor, fácil de reconocer
+    environment:                            # variables que la imagen usa para crear usuario y base
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"                         # expone el puerto de PostgreSQL en tu máquina
+    volumes:
+      - pgdata:/var/lib/postgresql/data     # guarda los datos fuera del contenedor para no perderlos
+    healthcheck:                            # Docker pregunta cada 5 s si la base acepta conexiones
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:                                   # volumen con nombre, administrado por DockerZ
