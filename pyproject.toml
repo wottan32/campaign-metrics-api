@@ -25,3 +25,4 @@ select = ["E", "F", "I", "B", "UP"]   # E: estilo, F: pyflakes, I: orden de impo
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]      # pytest busca los tests solo en esta carpeta
+pythonpath = ["."] # agrega la raíz del proyecto a la ruta de imports, para que los tests puedan hacer "from app.main import app"
