@@ -12,7 +12,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
@@ -22,6 +22,7 @@ target-version = "py312"   # ruff asume sintaxis de Python 3.12
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]   # E: estilo, F: pyflakes, I: orden de imports, B: bugbear, UP: sintaxis moderna
+ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]      # pytest busca los tests solo en esta carpeta
