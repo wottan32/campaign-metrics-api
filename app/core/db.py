@@ -17,6 +17,7 @@ SessionLocal = sessionmaker(
 class Base(DeclarativeBase):
     pass
 
-    def get_db() -> Generator[Session, None, None]:
-        with SessionLocal() as session:
-            yield session
+
+def get_db() -> Generator[Session, None, None]:
+    with SessionLocal() as session:
+        yield session
