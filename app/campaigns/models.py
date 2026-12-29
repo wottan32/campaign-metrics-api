@@ -15,5 +15,5 @@ class Campaign(Base):
     name: Mapped[str] = mapped_column(String(200))
     status: Mapped[str] = mapped_column(String(20), default="draft")
     start_date: Mapped[date] = mapped_column(Date)
-    en_date: Mapped[date | None] = mapped_column(Date)
+    end_date: Mapped[date | None] = mapped_column(Date)
     budget: Mapped[Decimal] = mapped_column(Numeric(12, 2))
