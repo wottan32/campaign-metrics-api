@@ -30,5 +30,5 @@ def create_advertiser(
 def get_advertiser(advertiser_id: int, db: Annotated[Session, Depends(get_db)]) -> Advertiser:
     advertiser = db.get(Advertiser, advertiser_id)
     if advertiser is None:
-        raise HTTPException(status=status.HTTP_404_NOT_FOUND, detail="Advertiser not found")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Advertiser not found")
     return advertiser
